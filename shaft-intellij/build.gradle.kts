@@ -219,16 +219,30 @@ tasks {
         options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Werror"))
     }
 
-    // SHAFT property catalog (#6417): parsed from the engine's @Key interfaces at build time, so the
-    // editor's completion, validation and quick docs can never drift from the engine source.
+    // SHAFT property catalog (#6417): parsed from the engine's @Key interfaces at build time when
+    // ../shaft-engine is present, or copied from the frozen standalone resource otherwise.
+    val enginePropsDir = project.file("../shaft-engine/src/main/java/com/shaft/properties/internal")
+    val frozenCatalog = project.file("src/main/resources/META-INF/shaft-engine/property-catalog.tsv")
     val generateShaftPropertyCatalog by registering {
-        val sources = project.fileTree("../shaft-engine/src/main/java/com/shaft/properties/internal") {
+        val sources = project.fileTree(enginePropsDir) {
             include("*.java")
         }
         val catalog = layout.buildDirectory.file("generated/shaft-property-catalog/property-catalog.tsv")
-        inputs.files(sources)
+        if (enginePropsDir.exists()) {
+            inputs.files(sources)
+        } else {
+            inputs.file(frozenCatalog)
+        }
         outputs.file(catalog)
         doLast {
+            if (!enginePropsDir.exists()) {
+                check(frozenCatalog.exists()) { "Frozen SHAFT property catalog not found at $frozenCatalog" }
+                catalog.get().asFile.apply {
+                    parentFile.mkdirs()
+                    frozenCatalog.copyTo(this, overwrite = true)
+                }
+                return@doLast
+            }
             val entry = Regex(
                 """(?:/\*\*((?:(?!\*/)[\s\S])*)\*/\s*)?(?:@\w+(?:\([^)]*\))?\s*)*@Key\("([^"]+)"\)\s*""" +
                     """(?:@DefaultValue\("((?:[^"\\]|\\.)*)"\)\s*)?(?:@\w+(?:\([^)]*\))?\s*)*([\w.<>\[\]]+)\s+\w+\(\)"""
@@ -261,22 +275,30 @@ tasks {
     }
 
     processResources {
-        from(generateShaftPropertyCatalog) {
-            into("META-INF/shaft-engine")
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        if (enginePropsDir.exists()) {
+            from(generateShaftPropertyCatalog) {
+                into("META-INF/shaft-engine")
+            }
         }
         inputs.property("pluginVersion", project.version.toString())
         filesMatching("messages/*.properties") {
             expand("pluginVersion" to project.version.toString())
         }
         // Bundles a build-time copy of shaft-mcp's canonical tool catalog (design doc Decision 4/5;
-        // issue #3870/#3866 T4) so ToolCatalogIndex can read the canonical tool list and any
-        // curated intentKeywords overlay entries from the plugin's own classpath at runtime, instead
-        // of hand-maintaining a second copy that can drift from the live @Tool registrations.
-        from(project.file("../shaft-mcp/src/main/resources/META-INF/shaft-mcp/tool-index.json")) {
-            into("META-INF/shaft-mcp")
+        // issue #3870/#3866 T4) when ../shaft-mcp exists, falling back cleanly to the frozen
+        // resource under src/main/resources/META-INF/shaft-mcp/ in standalone builds.
+        val mcpToolIndex = project.file("../shaft-mcp/src/main/resources/META-INF/shaft-mcp/tool-index.json")
+        if (mcpToolIndex.exists()) {
+            from(mcpToolIndex) {
+                into("META-INF/shaft-mcp")
+            }
         }
-        from(project.file("../shaft-cli/src/main/resources/META-INF/shaft-cli/command-index.json")) {
-            into("META-INF/shaft-cli")
+        val cliCommandIndex = project.file("../shaft-cli/src/main/resources/META-INF/shaft-cli/command-index.json")
+        if (cliCommandIndex.exists()) {
+            from(cliCommandIndex) {
+                into("META-INF/shaft-cli")
+            }
         }
     }
 

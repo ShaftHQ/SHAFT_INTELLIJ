@@ -1,0 +1,470 @@
+swagger.validation.enabled	boolean	false	Whether automatic Swagger/OpenAPI response-schema validation is enabled for all API calls. When enabled, each response is validated against the schema defined at #swaggerValidationUrl(). Property key: swagger.validation.enabled — default: false	API
+swagger.validation.url	String		The URL of the Swagger/OpenAPI specification document used for response validation. Only relevant when #swaggerValidationEnabled() returns true. Property key: swagger.validation.url — default: ""	API
+openapi.coverage.report.enabled	boolean	false	Whether SHAFT should summarize OpenAPI operation coverage at the end of execution. When enabled, API calls are matched against #swaggerValidationUrl() and grouped by tag, path, and method. Property key: openapi.coverage.report.enabled - default: false	API
+openapi.coverage.threshold	int	0	Minimum OpenAPI operation coverage percentage required for a passing run. A value of 0 disables threshold enforcement. Property key: openapi.coverage.threshold - default: 0	API
+shaft.contract.sensitiveKeys	String	authorization,cookie,set-cookie,password,passwd,secret,token,api-key,apikey,access-key,accesskey	Comma-separated request, response, header, query, or JSON body keys redacted in HTTP contracts. Property key: shaft.contract.sensitiveKeys	API
+shaft.contract.volatileKeys	String	requestId,traceId,spanId,sessionId,nonce,timestamp,createdAt,updatedAt,expiresAt,date,etag	Comma-separated request, response, header, query, or JSON body keys normalized in HTTP contracts. Property key: shaft.contract.volatileKeys	API
+allure.automaticallyOpen	boolean	true	Whether the Allure report HTML file should be opened automatically in the default browser after the test run completes. Property key: allure.automaticallyOpen — default: true	Allure
+allure.accumulateHistory	boolean	true	Whether Allure history data should be accumulated across test runs, enabling trend graphs and historical comparison in the report. Property key: allure.accumulateHistory — default: true	Allure
+allure.accumulateReports	boolean	true	Whether generated Allure HTML report files should accumulate in the report directory rather than being replaced on each run. Property key: allure.accumulateReports — default: true	Allure
+allure.keepLatestReports	int	5	Maximum number of timestamped *_AllureReport.html files retained in allure-report/ when #accumulateReports() is enabled (#8279). Set 0 or negative to keep all reports. Property key: allure.keepLatestReports — default: 5	Allure
+allure.cliMaxOldSpaceSizeMb	int	4096	Maximum V8 old-space heap size in MiB injected via NODE_OPTIONS=--max-old-space-size= when launching the Node-based Allure 3 CLI (#8279). Prevents V8 Zone Allocation OOM (exit 134) on multi-retry mobile suites with large base64 attachments. Property key: allure.cliMaxOldSpaceSizeMb — default: 4096	Allure
+allure.automaticRunLabels	boolean	true	Whether every test result gets automatic os, sut and location labels and key:value tags derived from the run configuration (#7053). Property key: allure.automaticRunLabels — default: true	Allure
+allure.cleanResultsDirectory	boolean	true	Whether the Allure results directory should be cleaned before a new test run starts. Disable this when you want to merge results from multiple partial runs. Property key: allure.cleanResultsDirectory — default: true	Allure
+allure.incrementalStore	boolean	false	Opt-in incremental per-test pass store (#7335): after each run, passed results (with attachments and fixture containers) are copied to target/passed-results/ / / with a validity manifest (git SHA, app sha256, files-hash, SHAFT version); failures are appended to failures.jsonl. Property key: allure.incrementalStore — default: false	Allure
+allure.incrementalStoreMerge	boolean	false	Merge the still-valid stored passes into the results folder before the report is generated (#7335); stale and flagged passes are logged and left out. Property key: allure.incrementalStoreMerge — default: false	Allure
+allure.incrementalStoreJourney	String	default	Journey (sub-folder) name used by the incremental pass store. Property key: allure.incrementalStoreJourney — default: default	Allure
+allure.incrementalStoreHashGlobs	String	pom.xml,src/main/java/**,src/test/java/**/base/**,src/test/resources/**	Comma-separated globs (relative to the project root) of shared sources hashed into every stored pass's files-hash, in addition to the test class source. Property key: allure.incrementalStoreHashGlobs	Allure
+allure.generateArchive	boolean	false	Whether a self-contained ZIP archive of the generated Allure report should be created after the test run. Useful for sharing or archiving reports in CI pipelines. Property key: allure.generateArchive — default: false	Allure
+allure.generateReport	boolean	true	Whether SHAFT should generate the Allure HTML report after the test run. Disable this for local or CI runs that only need raw allure-results and must avoid generated report files. Property key: allure.generateReport — default: true	Allure
+allure.customLogo	String	https://github.com/ShaftHQ/SHAFT_ENGINE/blob/main/shaft-engine/src/main/resources/images/shaft_report_logo.png?raw=true	URL pointing to a custom logo image that replaces the default SHAFT logo in the Allure report. Property key: allure.customLogo — default: SHAFT report logo on GitHub	Allure
+allure.customTitle	String	SHAFT-powered test report	Custom title displayed in the header of the generated Allure report. Property key: allure.customTitle — default: "Test run report"	Allure
+allure.theme	String	auto	Controls the default Allure 3 Awesome report color theme. Property key: allure.theme — default: auto	Allure
+allure.forceConfiguredCliVersion	boolean	true	Deprecated alias that always forces managed Allure 3 CLI resolution (SHAFT.Properties.internal.allure3Version()). Property key: allure.forceConfiguredCliVersion — default: true After allure-bom 3.0.0 (#5793 / #5798 / #5801), SHAFT always ignores user-installed allure binaries on PATH (including Allure 2.x) for generate/open/serve and uses managed Allure 3 only, preferring a Maven-provisioned CLI under ~/.m2/repository/allure/allure-cli/&lt;allure3Version&gt;/, then npx --yes allure@&lt;allure3Version&gt; (or portable Node.js under ~/.m2/repository/nodejs/). Operators / CI: pre-warm the Maven cache with mvn -Pprovision-allure-cli -pl shaft-engine -am initialize (npm) or mvn -Pprovision-allure-cli-maven -pl shaft-engine -am initialize (air-gap unpack of io.github.shafthq:allure-cli:&lt;allure.cli.version&gt;:zip). Override the cache root with -Dallure.cli.cacheRoot=..., the zip path with -Dallure.cli.mavenZip=.... Skip runtime provision with -Dallure.cli.skipProvision=true. Setting this property to false is a no-op that logs a discrete deprecation note; PATH allure remains ignored. Prefer leaving the default true or removing the property from configs.	Allure
+allure.realtimeMonitoring	boolean	false	Enables SHAFT-managed real-time Allure 3 report monitoring via allure watch. Property key: allure.realtimeMonitoring — default: false When enabled, SHAFT starts monitoring when managed Allure 3 CLI resolution succeeds.	Allure
+allure.singleFile	boolean	true	Controls the Allure 3 awesome plugin singleFile option written to allurerc.yaml. Property key: allure.singleFile — default: true	Allure
+allure.reportLanguage	String	en	Controls the Allure 3 awesome plugin reportLanguage option written to allurerc.yaml. Property key: allure.reportLanguage — default: en	Allure
+allure.open	boolean	false	Controls the Allure 3 awesome plugin open option written to allurerc.yaml. Property key: allure.open — default: false	Allure
+allure.groupBy	String	package,testClass	Controls the Allure 3 awesome plugin groupBy values written to allurerc.yaml. Supply values as a comma-separated list. Property key: allure.groupBy — default: package,testClass	Allure
+browserStack.userName	String	mohabmohie1	BrowserStack account username used for authentication. Property key: browserStack.userName. The default value is the project's shared test account; override via a properties file or system property for your own account.	BrowserStack
+browserStack.accessKey	String	8K4Eukj3pii3tD2vuti9	BrowserStack access key used for authentication alongside #userName(). Property key: browserStack.accessKey — default: the project's shared test account key. Override via a properties file or system property for your own account.	BrowserStack
+browserStack.platformVersion	String		Target mobile platform version for native app testing on BrowserStack App Automate (e.g., "11" for Android 11). Property key: browserStack.platformVersion — default: ""	BrowserStack
+browserStack.deviceName	String		Target device name for mobile app testing on BrowserStack App Automate (e.g., "Samsung Galaxy S21"). Property key: browserStack.deviceName — default: ""	BrowserStack
+browserStack.appUrl	String		Immutable id of one uploaded app on BrowserStack App Automate (bs://...). The session capability is this id. A latest-upload alias is not the capability. Property key: browserStack.appUrl — default: ""	BrowserStack
+browserStack.customID	String		Upload label sent with a new app file. It tracks the latest upload and must not be copied into the session capability. The capability stays the immutable id returned by that upload. Property key: browserStack.customID — default: ""	BrowserStack
+browserStack.appName	String		Name assigned to a new app file being uploaded to BrowserStack App Automate. Used together with #appRelativeFilePath(). Property key: browserStack.appName — default: ""	BrowserStack
+browserStack.appRelativeFilePath	String		Relative file path of the app to be uploaded to BrowserStack App Automate. Used together with #appName(). Property key: browserStack.appRelativeFilePath — default: ""	BrowserStack
+browserStack.osVersion	String		Target operating system version for desktop web testing on BrowserStack Automate (e.g., "10" for Windows 10). Property key: browserStack.osVersion — default: ""	BrowserStack
+browserStack.browserVersion	String		Target browser version for desktop web testing on BrowserStack Automate. When empty, BrowserStack selects an available version at random. Property key: browserStack.browserVersion — default: ""	BrowserStack
+browserStack.local	boolean	false	Whether BrowserStack Local testing is enabled for accessing localhost or internal servers. Requires the BrowserStack Local binary to be running. Property key: browserStack.local — default: false	BrowserStack
+browserStack.seleniumVersion	String	4.40.0	Selenium version to use on BrowserStack Automate. Property key: browserStack.seleniumVersion — default: "4.41.0"	BrowserStack
+browserStack.acceptInsecureCerts	boolean	true	Whether to accept insecure SSL certificates during test execution on BrowserStack. Property key: browserStack.acceptInsecureCerts — default: true	BrowserStack
+browserStack.debug	boolean	false	Whether BrowserStack debug mode is enabled, capturing additional screenshots to aid in diagnosing test failures. Property key: browserStack.debug — default: false	BrowserStack
+browserStack.networkLogs	boolean	false	Whether network log capture is enabled during test execution on BrowserStack. Property key: browserStack.networkLogs — default: false	BrowserStack
+browserStack.geoLocation	String		Geographic location code for IP geolocation testing on BrowserStack (enterprise accounts only). Refer to BrowserStack IP Geolocation for supported location codes. Property key: browserStack.geoLocation — default: ""	BrowserStack
+browserStack.appiumVersion	String	3.1.0	Appium version to use on BrowserStack App Automate for mobile native testing. Property key: browserStack.appiumVersion — default: "3.1.0"	BrowserStack
+browserStack.buildName	String		Custom build name for BrowserStack dashboard reporting. When empty, a name is auto-generated from the project directory and current timestamp. Property key: browserStack.buildName — default: ""	BrowserStack
+browserStack.projectName	String		Custom project name for BrowserStack dashboard reporting. When empty, the current test class name is used. Property key: browserStack.projectName — default: ""	BrowserStack
+browserStack.parallelsPerPlatform	int	1	Number of parallel test threads to run per platform on BrowserStack. Used by the BrowserStack SDK for parallelization. When set to 0 or less, parallelization is not configured in the SDK YAML. Property key: browserStack.parallelsPerPlatform — default: 1	BrowserStack
+browserStack.browserstackAutomation	boolean	true	Whether BrowserStack Automation is enabled in the SDK configuration. When set to true, the SDK intercepts WebDriver creation and routes tests to BrowserStack. When false, the SDK only provides integrations (e.g., Observability, Percy) without redirecting WebDriver sessions. Property key: browserStack.browserstackAutomation — default: true	BrowserStack
+browserStack.platformsList	String		JSON array defining multiple platform entries for parallel testing across different devices or browsers on BrowserStack. When set to a non-empty value, this overrides the single-platform configuration derived from #deviceName(), #osVersion(), #browserVersion(), etc. Each entry in the JSON array is a map of platform attributes. For mobile native: [ {"deviceName": "Samsung Galaxy S22", "osVersion": "12.0", "platformName": "android", {"deviceName": "Google Pixel 6", "osVersion": "12.0", "platformName": "android"} ] } For desktop web: [ {"os": "Windows", "osVersion": "10", "browserName": "Chrome", "browserVersion": "latest", {"os": "OS X", "osVersion": "Monterey", "browserName": "Safari", "browserVersion": "latest"} ] } Property key: browserStack.platformsList — default: ""	BrowserStack
+browserStack.customBrowserStackYmlPath	String		Path to a custom browserstack.yml file to use instead of auto-generating one from SHAFT properties. When set to a non-empty value, the specified file is copied to the project root as browserstack.yml and all SHAFT BrowserStack properties are ignored by the SDK YAML generator. This allows advanced users to maintain full control over the SDK configuration by providing their own YAML file, bypassing SHAFT's property-to-YAML mapping entirely. Property key: browserStack.customBrowserStackYmlPath — default: ""	BrowserStack
+capture.api.enabled	boolean	false		Capture
+capture.api.maxBodyBytes	int	1048576		Capture
+capture.api.includeAssets	boolean	false		Capture
+capture.api.firstPartyOnly	boolean	true		Capture
+capture.api.storeSecretsLocally	boolean	false		Capture
+capture.api.maxTransactions	int	500		Capture
+capture.api.urlIncludeGlobs	String			Capture
+capture.api.urlExcludeGlobs	String			Capture
+cucumber.ansi-colors.disabled	boolean	false	Whether ANSI color output is disabled in Cucumber's console output. Property key: cucumber.ansi-colors.disabled — default: false	Cucumber
+cucumber.execution.dry-run	boolean	false	Whether Cucumber runs in dry-run mode, parsing but not executing step definitions. Property key: cucumber.execution.dry-run — default: false	Cucumber
+cucumber.execution.limit	String		Maximum number of scenarios to execute. An empty value means no limit. Property key: cucumber.execution.limit — default: ""	Cucumber
+cucumber.execution.order	String	lexical	Order in which Cucumber scenarios are executed (e.g., "lexical" or "random"). Property key: cucumber.execution.order — default: "lexical"	Cucumber
+cucumber.execution.strict	boolean	true	Whether Cucumber runs in strict mode, treating undefined and pending steps as failures. Property key: cucumber.execution.strict — default: true	Cucumber
+cucumber.execution.wip	boolean	false	Whether Cucumber runs in WIP (work-in-progress) mode, failing if any scenario passes. Property key: cucumber.execution.wip — default: false	Cucumber
+cucumber.features	String	src/test/resources	Path(s) to the feature files or directories containing Cucumber feature files. Property key: cucumber.features — default: "src/test/resources"	Cucumber
+cucumber.filter.name	String		Regular expression filter to select scenarios by name. An empty value runs all scenarios. Property key: cucumber.filter.name — default: ""	Cucumber
+cucumber.filter.tags	String		Tag expression used to filter which scenarios are executed (e.g., "@smoke and not @slow"). An empty value runs all scenarios. Property key: cucumber.filter.tags — default: ""	Cucumber
+cucumber.glue	String	customCucumberSteps, com.shaft.cucumber	Comma-separated list of packages to scan for Cucumber step definitions and hooks. Property key: cucumber.glue — default: "customCucumberSteps, com.shaft.cucumber"	Cucumber
+cucumber.plugin	String	pretty, json:allure-results/cucumber.json, html:allure-results/cucumberReport.html, com.shaft.listeners.CucumberTestRunnerListener	Comma-separated list of Cucumber plugins used for reporting and listeners. Property key: cucumber.plugin — default: pretty, JSON, HTML, and SHAFT listener	Cucumber
+cucumber.object-factory	String		Fully qualified class name of a custom Cucumber object factory for dependency injection. An empty value uses the default object factory. Property key: cucumber.object-factory — default: ""	Cucumber
+cucumber.snippet-type	String	underscore	Snippet style used when generating missing step definition stubs (e.g., "underscore" or "camelcase"). Property key: cucumber.snippet-type — default: "underscore"	Cucumber
+cucumber.publish.quiet	boolean	true	Whether the Cucumber publish report banner is suppressed from console output. Property key: cucumber.publish.quiet — default: true	Cucumber
+automaticallyAddRecommendedChromeOptions	boolean	false	Automatically add recommended Chrome options for better stability. Default: false. Possible values: true, false.	Flags
+retryMaximumNumberOfAttempts	int	0	Maximum number of retry attempts after the first failed execution. JUnit retries run after @AfterEach cleanup and execute @BeforeEach again for isolated retry state. Default: 0. Possible values: example: 0, 1, 2, 3, 4, ...etc.	Flags
+forceCaptureSupportingEvidenceOnRetry	boolean	true	When retrying a failed test, enable GIF/video/log evidence for the retry attempt. Default: true. Possible values: true, false.	Flags
+autoMaximizeBrowserWindow	boolean	true	Automatically maximize browser window on launch. Default: true. Possible values: true, false.	Flags
+forceCheckForElementVisibility	boolean	true	Legacy configuration property with no current runtime consumer. Default: true. Possible values: true, false.	Flags
+forceCheckElementLocatorIsUnique	boolean	true	Force check that element locator returns only one element. This is still enforced on every retry within the identification timeout; only once that timeout is exhausted does SHAFT make one last- resort attempt to auto-resolve to a single displayed-and-enabled match before throwing MultipleElementsFoundException (#4321). Default: true. Possible values: true, false.	Flags
+forceCheckTextWasTypedCorrectly	boolean	false	In WebDriver element actions, after type, typeSecure, or typeAppend, compare the final element value/text with the expected typed text. SHAFT skips this comparison for special key sequences such as Keys.ENTER. Default: false. Possible values: true, false.	Flags
+scrollingMode	String	javascript	Mode for scrolling to elements. Default: javascript. Possible values: javascript, native.	Flags
+clearBeforeTypingMode	String	native	Replaces both deprecated attemptClearBeforeTyping and attemptClearBeforeTypingUsingBackspace flags. native = clear using native Selenium method, backspace = clear by deleting letter by letter, off = no clearing before typing. Default: native. Possible values: native, backspace, off.	Flags
+forceCheckNavigationWasSuccessful	boolean	false	Force check that navigation to URL was successful. Default: false. Possible values: true, false.	Flags
+respectBuiltInWaitsInNativeMode	boolean	true	Respect built-in waits when using native mode. Default: true. Possible values: true, false.	Flags
+forceCheckStatusOfRemoteServer	boolean	false	Force check status of remote server before execution. Default: false. Possible values: true, false.	Flags
+clickUsingJavascriptWhenWebDriverClickFails	boolean	false	Fallback to JavaScript click when native WebDriver click fails, including invalid-state and intercepted-click failures. Default: false. Possible values: true, false.	Flags
+autoCloseDriverInstance	boolean	true	Automatically close driver instance after test execution. Default: true. Possible values: true, false.	Flags
+reuseBrowserSession	boolean	false	Reuse one browser per thread within a test class. quit() resets state (cookies, storage, extra tabs, about:blank) and the real quit happens when the class finishes. Default: false. Possible values: true, false.	Flags
+automaticallyAssertResponseStatusCode	boolean	true	Whether an API request without an explicit target status code must return 2xx. An explicit setTargetStatusCode(n) is asserted regardless of this flag (#6326). Accepts true/false in any case; read when each request is performed. Property key: automaticallyAssertResponseStatusCode - default: true	Flags
+maximumPerformanceMode	int	0	0 → Disabled, 1 → Without Headless Execution, 2 → With Headless Execution Enabling maximumPerformanceMode will disable all complementary features to ensure the fastest execution possible with a 400% calculated performance boost. Default: 0. Possible values: 0, 1, 2.	Flags
+skipTestsWithLinkedIssues	boolean	false	It is recommended to leave this feature disabled unless you explicitly want to skip any tests that have the @Issue or @Issues annotation. Default: false. Possible values: true, false.	Flags
+attemptToClickBeforeTyping	boolean	false	Click the element before typing when clearBeforeTypingMode is not native. Default: false. Possible values: true, false.	Flags
+hideKeyboardAfterTyping	boolean	false	When true, hide the native soft keyboard after a successful mobile-native type(). Default false preserves historical behavior; iOS hideKeyboard can be unreliable.	Flags
+disableCache	boolean	false	To disable the cache in a browser session. Default: false. Possible values: true, false.	Flags
+enableTrueNativeMode	boolean	false	Enable true native mode for mobile testing. Default: false. Possible values: true, false.	Flags
+handleNonSelectDropDown	boolean	true	Handle non-select dropdown elements. Default: true. Possible values: true, false.	Flags
+validateSwipeToElement	boolean	false	Validate swipe to element action on mobile. Default: false. Possible values: true, false.	Flags
+iosObserveBlankHittableTapEffect	boolean	false	When true on iOS XCUITest, treat a blank/absent hittable attribute the same as explicit hittable=false: run the post-click effect check / recovery and fail loud when the page is unchanged (#7706). Default off until false-positive rate is measured. Default: false. Possible values: true, false.	Flags
+disableSslCertificateCheck	boolean	false	Disable SSL certificate validation. Default: false. Possible values: true, false.	Flags
+telemetry.enabled	boolean	true	Enable telemetry data collection for SHAFT usage analytics. Default: true. Possible values: true, false.	Flags
+recovery-tries	int	1	Number of Healenium self-healing recovery attempts before giving up on a broken locator. Default: 1. Possible values: positive integer.	Healenium
+score-cap	String	0.5	Minimum Healenium similarity score required to accept a healed locator candidate. Default: 0.5. Possible values: 0.0 to 1.0.	Healenium
+heal-enabled	boolean	false	Enable the Healenium self-healing proxy for this run. Default: false. Possible values: true, false.	Healenium
+serverHost	String	localhost	Hostname of the Healenium server that scores locator-healing candidates. Default: localhost. Possible values: hostname.	Healenium
+serverPort	int	7878	Port of the Healenium server that scores locator-healing candidates. Default: 7878. Possible values: port number.	Healenium
+imitatePort	int	8000	Local port SHAFT uses so Healenium can intercept browser traffic. Default: 8000. Possible values: port number.	Healenium
+healing.strategy	String	disabled		Healing
+healing.minimumConfidence	double	0.75		Healing
+healing.minimumTrustPercentage	int	-1		Healing
+healing.ambiguityMargin	double	0.10		Healing
+healing.evidenceCategories	String	accessibility,label,test-id,stable-id-name,semantic,dom-fingerprint,native-state,ancestor-context,history		Healing
+healing.testIdAttributes	String	data-testid,data-test,data-qa		Healing
+healing.history.enabled	boolean	true		Healing
+healing.history.path	String	target/shaft-heal/history.json		Healing
+healing.history.maxEntries	int	500		Healing
+healing.history.retentionDays	int	30		Healing
+healing.visual.enabled	boolean	false		Healing
+healing.ai.enabled	boolean	false		Healing
+healing.ai.trigger	String	ambiguous		Healing
+healing.sourcePatch.enabled	boolean	false		Healing
+healing.ladder.budgetSeconds	int	0		Healing
+infrastructure.mode	SetupMode	EXTERNAL	Selects setup ownership; EXTERNAL is non-mutating. Default: EXTERNAL. Possible values: EXTERNAL, MANAGED, HYBRID.	Infrastructure
+infrastructure.profile	SetupProfile	REPORTING	Selects the profile used by SHAFT.Infrastructure. Default: REPORTING. Possible values: setup profile name.	Infrastructure
+infrastructure.cacheDirectory	String		Overrides SHAFT-owned setup storage when non-empty. Possible values: absolute path.	Infrastructure
+infrastructure.offline	boolean	false	Requires verified cached artifacts and disables network access. Default: false. Possible values: true, false.	Infrastructure
+infrastructure.autoStart	boolean	false	Requests startup for providers that own a service. Default: false. Possible values: true, false.	Infrastructure
+infrastructure.preferSystemTools	boolean	true	Allows supporting providers to prefer compatible host tools. Default: true. Possible values: true, false.	Infrastructure
+infrastructure.reuseOwnedProcesses	boolean	true	Allows supporting providers to reuse compatible SHAFT-owned processes. Default: true. Possible values: true, false.	Infrastructure
+infrastructure.startupTimeout	String	PT2M	Sets the startup timeout for supporting lifecycle providers. Default: PT2M. Possible values: positive ISO-8601 duration.	Infrastructure
+infrastructure.shutdownTimeout	String	PT30S	Sets the shutdown timeout for supporting lifecycle providers. Default: PT30S. Possible values: positive ISO-8601 duration.	Infrastructure
+shaftEngineVersion	String	10.4.20261211	Engine version used by update checks, telemetry metadata, and internal tooling. Default: 10.3.20260930. Possible values: version string.	Internal
+watermarkImagePath	String	https://raw.githubusercontent.com/ShaftHQ/SHAFT_ENGINE/main/shaft-engine/src/main/resources/images/shaft_white_bg.png	Default watermark image used by screenshot processing. Default: https://raw.githubusercontent.com/ShaftHQ/SHAFT_ENGINE/main/shaft- engine/src/main/resources/images/shaft_white_bg.png. Possible values: URL or file path.	Internal
+allure3Version	String	3.34.1	Version of the Allure 3 npm CLI package used by managed report generation (#5801/#5815). Keep this aligned with the Allure 3 CLI you expect in CI (independent of allure-bom Java adapter coordinates), root POM allure.cli.version, and allure-cli/pom.xml. SHAFT prefers a Maven-provisioned copy under ~/.m2/repository/allure/allure-cli/&lt;version&gt;/ (optionally unpacked from io.github.shafthq:allure-cli:&lt;version&gt;:zip); otherwise it falls back to npx --yes allure@&lt;version&gt; (or portable Node under ~/.m2/repository/nodejs/). User PATH allure is never used. Update this value to upgrade the pinned CLI across the engine, the provision-allure-cli / provision-allure-cli-maven profiles, and the zip module. Latest releases: Allure3Releases	Internal
+nodeLtsVersion	String	26.15.0	Version of the portable Node.js LTS distribution that SHAFT downloads when neither node/npx is available on PATH, or when provisioning the Maven-cached Allure 3 CLI (#5801). The archive is cached in ~/.m2/repository/nodejs/ so it is only downloaded once per machine. Update this value here to upgrade the bundled Node.js runtime. Latest LTS: NodeJsLTS	Internal
+appiumServerVersion	String	4.1.0	Appium server npm package version used by SHAFT MCP when it needs to bootstrap a local Appium server without requiring administrator-installed tools.	Internal
+appiumInspectorPluginVersion	String	2026.12.1	Appium Inspector plugin npm package version used by SHAFT MCP for wrapped mobile recording sessions.	Internal
+appiumUiAutomator2DriverVersion	String	10.8.0	Appium UiAutomator2 driver npm package version used by SHAFT MCP for Android.	Internal
+appiumXcuitestDriverVersion	String	13.9.3	Appium XCUITest driver npm package version used by SHAFT MCP for iOS attach and recording flows on macOS.	Internal
+androidCommandLineToolsVersion	String	17093898	Android command-line tools build number used by SHAFT MCP when no Android SDK tools are already available on the machine.	Internal
+androidEmulatorApiLevel	int	36	Default Android API level proposed for SHAFT-managed emulator creation.	Internal
+androidEmulatorDeviceProfile	String	pixel_8	Default Android virtual device profile proposed for SHAFT-managed emulators.	Internal
+androidEmulatorImageTag	String	google_apis	Default Android system image tag proposed for SHAFT-managed emulators.	Internal
+androidEmulatorRamMb	int	4096	Default Android emulator memory size in MB.	Internal
+androidEmulatorCores	int	2	Default Android emulator CPU core count.	Internal
+ga4MeasurementId	String	G-4L9L79WZBV	Google Analytics 4 Measurement ID used for anonymous telemetry. Found in the GA4 console under Admin &gt; Data Streams &gt; choose your stream &gt; Measurement ID. Override in internal.properties to route telemetry to a different GA4 property.	Internal
+ga4ApiSecret	String	nzK22pHiTZWu8FGgvDVtnA	Google Analytics 4 API Secret used for the Measurement Protocol. Found in the GA4 console under Admin &gt; Data Streams &gt; choose your stream &gt; Measurement Protocol &gt; Create. Override in internal.properties to supply a fresh secret after rotation. Note : if you override this with your own GA4 property's secret, rotate the secret regularly via the GA4 console to prevent abuse; the new value can then be supplied via internal.properties without a SHAFT release.	Internal
+jiraInteraction	boolean	false	Enable Jira integration for test management. Default: false. Possible values: true, false.	Jira
+jiraUrl	String	https://	Jira instance URL. Default: https://. Possible values: URL.	Jira
+projectKey	String		Jira project key. Possible values: String.	Jira
+authorization	String	:	Jira authorization credentials (username:token or username:password). Possible values: username:token.	Jira
+authType	String	basic	Authorization type for Jira API. Default: basic. Possible values: basic, bearer.	Jira
+reportTestCasesExecution	boolean	false	Report test case execution results to Jira/Xray. Default: false. Possible values: true, false.	Jira
+reportPath	String	target/surefire-reports/testng-results.xml	Path to test results file for Jira/Xray reporting. Default: target/surefire-reports/testng-results.xml. Possible values: File path.	Jira
+ExecutionName	String		Name for test execution in Jira/Xray. Possible values: String.	Jira
+ExecutionDescription	String		Description for test execution in Jira/Xray. Possible values: String.	Jira
+ReportBugs	boolean	false	Automatically report bugs to Jira on test failures. Default: false. Possible values: true, false.	Jira
+assignee	String		Default assignee for reported bugs. Possible values: String.	Jira
+allure.link.tms.pattern	String	https:///{}	Pattern for TMS (Test Management System) links in Allure. Default: https:///{}. Possible values: URL pattern.	Jira
+allure.link.custom.pattern	String	{}	Pattern for custom links in Allure reports. Default: {}. Possible values: URL pattern.	Jira
+LambdaTest.username	String		LambdaTest username for authentication.	LambdaTest
+LambdaTest.accessKey	String		LambdaTest access key for authentication.	LambdaTest
+LambdaTest.platformVersion	String		Mobile platform version for LambdaTest execution.	LambdaTest
+LambdaTest.deviceName	String		Mobile device name for LambdaTest execution.	LambdaTest
+LambdaTest.appUrl	String		Immutable id of one uploaded app. The session capability is this id. A latest-upload alias is not the capability.	LambdaTest
+LambdaTest.appProfiling	boolean	false	Enable app profiling during mobile testing. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.osVersion	String		OS version for desktop browser testing on LambdaTest.	LambdaTest
+LambdaTest.visual	boolean	false	Enable visual logs (screenshots) on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.video	boolean	false	Enable video recording on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.appName	String		Use appName and appRelativeFilePath to upload a new app file and test it.	LambdaTest
+LambdaTest.appRelativeFilePath	String		Use appName and appRelativeFilePath to upload a new app file and test it.	LambdaTest
+LambdaTest.resolution	String		Screen resolution for desktop browser testing (e.g. 1920x1080).	LambdaTest
+LambdaTest.headless	boolean	false	Enable headless browser execution on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.timezone	String		Timezone for test execution on LambdaTest (e.g. UTC+5:30).	LambdaTest
+LambdaTest.project	String	shaft-engine	Project name to group builds in the LambdaTest dashboard. Default: shaft-engine.	LambdaTest
+LambdaTest.build	String	Build Name	Build name to group test runs in the LambdaTest dashboard. Default: Build Name.	LambdaTest
+LambdaTest.tunnel	boolean	false	Enable LambdaTest tunnel for testing locally hosted applications. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.tunnelName	String	false	Name of the LambdaTest tunnel to use when LambdaTest.tunnel is enabled. Default: false.	LambdaTest
+LambdaTest.buildName	String		Build name used in the LambdaTest SDK configuration. Use this instead of LambdaTest.build when using the LambdaTest SDK (automate-config.yml).	LambdaTest
+LambdaTest.selenium_version	String		Selenium version to use on LambdaTest.	LambdaTest
+LambdaTest.driver_version	String		Browser driver version to use on LambdaTest.	LambdaTest
+LambdaTest.w3c	boolean	true	Enable W3C WebDriver protocol on LambdaTest. Default: true. Possible values: true, false.	LambdaTest
+LambdaTest.browserVersion	String		Browser version, optional, uses random by default.	LambdaTest
+LambdaTest.geoLocation	String		Geolocation for test execution (e.g. US, IN).	LambdaTest
+LambdaTest.debug	boolean	false	Enable debug mode (command logs) on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.acceptInsecureCerts	boolean	true	Accept insecure SSL certificates on LambdaTest. Default: true. Possible values: true, false.	LambdaTest
+LambdaTest.networkLogs	boolean	false	Enable network logs capture on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.appiumVersion	String	3.0.2	Appium version to use on LambdaTest for mobile testing. Default: 3.0.2.	LambdaTest
+LambdaTest.autoGrantPermissions	boolean	true	Automatically grant app permissions on mobile devices. Default: true. Possible values: true, false.	LambdaTest
+LambdaTest.autoAcceptAlerts	boolean	true	Automatically accept alerts on mobile devices. Default: true. Possible values: true, false.	LambdaTest
+LambdaTest.isRealMobile	boolean	true	Run tests on real mobile devices (as opposed to emulators/simulators). Default: true. Possible values: true, false.	LambdaTest
+LambdaTest.console	boolean	false	Enable console log capture on LambdaTest. Default: false. Possible values: true, false.	LambdaTest
+LambdaTest.customID	String		Upload label for a new app file. It tracks the latest upload and must not be copied into the session capability.	LambdaTest
+name	String	PropertiesConfig	Log4j2 configuration name, used internally as this configuration's identifier. Default: PropertiesConfig.	Log4j
+appender.console.type	String	Console	Log4j2 appender type for the console output target (Console). Default: Console.	Log4j
+appender.console.name	String	STDOUT	Reference name of the console appender, used by rootLogger and other loggers to attach to it. Default: STDOUT.	Log4j
+appender.console.layout.type	String	PatternLayout	Log4j2 layout implementation used to format console log lines (PatternLayout). Default: PatternLayout.	Log4j
+appender.console.layout.disableAnsi	boolean	false	Disables ANSI color codes in console log output. Default: false. Possible values: true, false.	Log4j
+appender.console.layout.noConsoleNoAnsi	boolean	false	Automatically disables ANSI colors when output isn't attached to a real console (e.g. redirected to a file). Default: false. Possible values: true, false.	Log4j
+appender.console.layout.charset	String	UTF-8	Character encoding used when writing console log output. Default: UTF-8.	Log4j
+appender.console.layout.pattern	String	%highlight{[%p]}{FATAL=red blink, ERROR=red bold, WARN=yellow bold, INFO=fg_#0060a8 bold, DEBUG=fg_#43b02a bold, TRACE=black} %style{%d{HH:mm:ss}}{bright_black} %style{|}{bright_black} %m%n	Log4j2 pattern layout reference. Default: %highlight{[%p]{FATAL=red blink, ERROR=red bold, WARN=yellow bold, INFO=fg_#0060a8 bold, DEBUG=fg_#43b02a bold, TRACE=black} %style{%d{HH:mm:ss}}{bright_black} %style{|}{bright_black} %m%n}.	Log4j
+appender.console.filter.threshold.type	String	ThresholdFilter	Log4j2 filter type applied to the console appender (ThresholdFilter). Default: ThresholdFilter.	Log4j
+appender.console.filter.threshold.level	String	info	Minimum log level written to the console; messages below this level are suppressed. Default: info. Possible values: fatal, error, warn, info, debug, trace.	Log4j
+appender.file.type	String	File	Log4j2 appender type for the rolling log file (RollingFile). Default: File.	Log4j
+appender.file.name	String	LOGFILE	Reference name of the file appender, used by rootLogger and other loggers to attach to it. Default: LOGFILE.	Log4j
+appender.file.fileName	String	target/logs/log4j.log	Path to the active log file that SHAFT writes execution logs to. Default: target/logs/log4j.log.	Log4j
+appender.file.layout.type	String	PatternLayout	Log4j2 layout implementation used to format file log lines (PatternLayout). Default: PatternLayout.	Log4j
+appender.file.layout.pattern	String	[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n	Log4j2 PatternLayout string controlling the format of each file log line. Default: [%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS [%t] %c{1} - %msg%n}.	Log4j
+appender.file.layout.charset	String	UTF-8	Character encoding used when writing the log file. Default: UTF-8.	Log4j
+appender.file.filter.threshold.type	String	ThresholdFilter	Log4j2 filter type applied to the file appender (ThresholdFilter). Default: ThresholdFilter.	Log4j
+appender.file.filter.threshold.level	String	debug	Minimum log level written to the log file; messages below this level are suppressed. Default: debug. Possible values: fatal, error, warn, info, debug, trace.	Log4j
+rootLogger	String	info, ASYNC_STDOUT, ASYNC_LOGFILE, ASYNC_REPORT_PORTAL	Uses asynchronous appenders for console, file, and ReportPortal logging. Default: info, ASYNC_STDOUT, ASYNC_LOGFILE, ASYNC_REPORT_PORTAL.	Log4j
+logger.app.name	String	org.apache.http.impl.client	Fully qualified logger name whose level is overridden by logger.app.level (defaults to a noisy third-party logger). Default: org.apache.http.impl.client.	Log4j
+logger.app.level	String	WARN	Log level applied to the logger named by logger.app.name, used to quiet noisy third-party libraries. Default: WARN.	Log4j
+managedLocalAi.enabled	boolean	false		ManagedLocalAi
+managedLocalAi.transparentProvisioning	boolean	true		ManagedLocalAi
+managedLocalAi.model	String	auto		ManagedLocalAi
+managedLocalAi.cacheDirectory	String			ManagedLocalAi
+managedLocalAi.downloadTimeoutSeconds	int	900		ManagedLocalAi
+managedLocalAi.lockTimeoutSeconds	int	30		ManagedLocalAi
+managedLocalAi.launchTimeoutSeconds	int	120		ManagedLocalAi
+platformName	String		Raw Appium platformName capability. Usually derived automatically from targetOperatingSystem; set this to override it directly. Possible values: example: Android, iOS.	Mobile
+mobile_platformVersion	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: 11.0, 13.0.	Mobile
+mobile_deviceName	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: ANDROID_EMULATOR.	Mobile
+mobile_automationName	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Default: UiAutomator2. Possible values: UiAutomator2, Espresso, XCUITest.	Mobile
+mobile_udid	String		Unique device identifier of the connected physical device (leave empty if not applicable). You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: RQ3005TAQP.	Mobile
+browserName	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: chrome, Chromium, Browser, Safari, samsung.	Mobile
+MobileBrowserVersion	String		The WebDriver executable version compatible with the target mobile browser. Check Selenium driver requirements for browser-specific compatibility. You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: 83.0.4103.39.	Mobile
+mobile_app	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: relativePath/to/myApp.apk, absolutePath/to/myApp.apk, http://myapp.com/app.ipa.	Mobile
+mobile_appPackage	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: com.example.android.myApp.	Mobile
+mobile_appActivity	String		You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: .MainActivity.	Mobile
+mobile_bundleId	String		iOS bundle identifier for launching an already installed app without providing mobile_app. You can add any property from the List of Appium Capabilities directly to your .property files or via CLI arguments, just make sure to add mobile_ as a prefix. Possible values: example: com.example.ios.myApp.	Mobile
+mobile_language	String		Language the Appium session should run the app in, sent as the appium:language capability. Unlike an adb app-locale change, it survives Appium's default app reset and also works on BrowserStack. Leave empty to keep the device language. Possible values: example: ar, en.	Mobile
+mobile_locale	String		Locale (region) the Appium session should run the app in, sent as the appium:locale capability. Use together with #language(). Leave empty to keep the device locale. Possible values: example: EG, US.	Mobile
+mobile_preflight	boolean	true	Runs a cheap preflight before each new native mobile session endpoint: Appium /status is ready and, for a local Appium with adb, the device finished booting and resolves every host in #preflightResolveHosts(). Fails fast with one Preflight: message.	Mobile
+mobile_preflightResolveHosts	String		Comma-separated host names the device must resolve before the first mobile session, checked with adb shell ping by its PING host (ip) header. Empty skips the DNS check. Possible values: example: api.example.com,auth.example.com.	Mobile
+mobile_verifyRunningLocale	boolean	true	After an Android session starts with #language() set, reads the running locale from mobile: deviceInfo and fails fast when the device still runs another language.	Mobile
+mobile_flutterElementWaitTimeout	int	60	Maximum time in seconds to wait for a Flutter element. Zero keeps the default wait behavior.	Mobile
+mobile_flutterServerLaunchTimeout	int	60	Maximum time in seconds to wait for the Flutter driver server to start.	Mobile
+mobile_flutterSystemPort	int	0	Local system port used by the Flutter driver; zero lets the driver choose.	Mobile
+mobile_flutterEnableMockCamera	boolean	false	Whether Flutter tests use a mocked camera instead of the device camera.	Mobile
+naturalActions.enabled	boolean	false		NaturalActions
+naturalActions.minimumTrustPercentage	int	85		NaturalActions
+naturalActions.planner	String	deterministic		NaturalActions
+naturalActions.aiFallback.enabled	boolean	false		NaturalActions
+naturalActions.aiFallback.threshold	double	0		NaturalActions
+naturalActions.allowedActions	String	browser,element,touch		NaturalActions
+shaft.ocr.cacheDirectory	String		Optional OCR runtime cache override. Empty uses the platform default. Possible values: absolute path or empty.	Ocr
+shaft.ocr.downloadEnabled	boolean	true	Allows a missing verified OCR runtime to be downloaded. Default: true. Possible values: true, false.	Ocr
+shaft.ocr.document.renderDpi	int	300	Resolution used to rasterize document pages (for example PDF) before OCR. Default: 300. Possible values: Integer DPI.	Ocr
+shaft.ocr.document.maximumInputBytes	long	536870912	Largest document file accepted for OCR (512 MB). Default: 536870912. Possible values: Integer bytes.	Ocr
+shaft.ocr.document.maximumPages	int	1000	Maximum number of pages processed per document. Default: 1000. Possible values: Integer.	Ocr
+shaft.ocr.document.maximumPixelsPerPage	long	40000000	Maximum rasterized pixels per page; larger pages are rejected. Default: 40000000. Possible values: Integer pixels.	Ocr
+shaft.ocr.document.pageTimeoutSeconds	long	120	Time limit for OCR of a single page. Default: 120. Possible values: Integer seconds.	Ocr
+shaft.ocr.document.maximumAllureArtifactBytes	long	26214400	Largest OCR artifact attached to Allure (25 MB). Default: 26214400. Possible values: Integer bytes.	Ocr
+shaft.ocr.document.batchParallelism	int	4	Number of pages processed in parallel. Default: 4. Possible values: Integer.	Ocr
+shaft.ocr.document.maximumInFlightRasterBytes	long	268435456	Memory cap for rasterized pages held at once (256 MB). Default: 268435456. Possible values: Integer bytes.	Ocr
+propertiesFolderPath	String	src/main/resources/properties/	Path to the custom properties files folder. Default: src/main/resources/properties/.	Paths
+defaultPropertiesFolderPath	String	src/main/resources/properties/default	Path to the default properties files folder. Default: src/main/resources/properties/default.	Paths
+aiAgentWorkspaceRoot	String		Workspace root for SHAFT agent tooling.	Paths
+dynamicObjectRepositoryPath	String	src/main/resources/dynamicObjectRepository/	Path to the dynamic object repository folder. Default: src/main/resources/dynamicObjectRepository/.	Paths
+ariaSnapshotFolderPath	String	src/test/resources/aria/	Folder that holds saved ARIA-snapshot baselines used for accessibility-tree comparisons; regenerate with -Dshaft.updateSnapshots=true. Default: src/test/resources/aria/.	Paths
+testDataFolderPath	String	src/test/resources/testDataFiles/	Path to the test data files folder. Default: src/test/resources/testDataFiles/.	Paths
+downloadsFolderPath	String	target/downloadedFiles	Path to the folder for downloaded files. Default: target/downloadedFiles.	Paths
+allureResultsFolderPath	String	allure-results/	Path to the Allure results output folder. Default: allure-results/.	Paths
+extentReportsFolderPath	String	extent-reports/	Path to the Extent reports output folder. Default: extent-reports/.	Paths
+executionSummaryReportFolderPath	String	execution-summary/	Path to the execution summary report folder. Default: execution-summary/.	Paths
+PerformanceReportFolderPath	String	performanceReport/	Path to the performance (Lighthouse) report output folder. Default: performanceReport/.	Paths
+video.folder	String	allure-results/videos	Path to the folder where recorded videos and generated animated GIF files are saved. Default: allure-results/videos.	Paths
+applitoolsApiKey	String		Applitools API key for visual AI testing integration.	Paths
+servicesFolderPath	String	target/generated-test-services/META-INF/services/	Path to the META-INF services folder for generated service registrations. Default: target/generated-test-services/META-INF/services/.	Paths
+authCacheFolderPath	String	target/auth-cache/	Folder that holds SHAFT.Auth.setup(name, flow) storage-state cache files (one JSON file per name, using the same schema as BrowserActions.saveStorageState).	Paths
+mobileSessionCacheFolderPath	String	target/mobile-session-cache/	Folder that holds TouchActions.saveSessionCapabilities/saveAppState JSON snapshots used to reuse Appium session capabilities and mobile app state across test runs.	Paths
+testDataColumnNamePrefix	String	Data	Prefix used when naming generated data-provider parameters in test reports. Default: Data.	Pattern
+allure.link.issue.pattern	String		URL pattern used to turn @Issue/@Issues annotation values into clickable links in the Allure report; use {} as the issue-ID placeholder.	Pattern
+lightHouseExecution	boolean	false	Enable WebDriver Lighthouse performance testing execution. Default: false. Possible values: true, false.	Performance
+lightHouseExecution.port	int	8888	Port to use for Lighthouse performance testing. Default: 8888. Possible values: port number.	Performance
+generatePerformanceReport	boolean	true	Generate API and browser performance report files when timing data exists. Default: true. Possible values: true, false.	Performance
+apiEndpointPerformanceBudgets	String		Returns comma-separated per-endpoint API p95 performance budgets in milliseconds. Use normalized endpoint names as report keys, for example users=500,orders/{id=750}. Blank means no endpoint budgets are configured.	Performance
+failOnApiPerformanceBudgetViolation	boolean	false	Returns whether API p95 budget violations should fail the run instead of warning only.	Performance
+browserActionPerformanceBudgets	String		Returns comma-separated Playwright browser action p95 performance budgets in milliseconds. Use metric names such as playwright.element.click=750 or *=1000 to apply a default budget to every recorded browser action.	Performance
+pageLoadPerformanceBudgets	String		Returns comma-separated Playwright page-load p95 performance budgets in milliseconds. Use navigated URLs as keys, for example https://example.com=3000, or *=3000 to apply one default budget to every recorded page load.	Performance
+failOnBrowserPerformanceBudgetViolation	boolean	false	Returns whether browser p95 budget violations should fail the run instead of warning only.	Performance
+pilot.ai.enabled	boolean	false		Pilot
+pilot.ai.provider	String	none		Pilot
+pilot.ai.consent.local	boolean	false		Pilot
+pilot.ai.consent.onPrem	boolean	false		Pilot
+pilot.ai.consent.remote	boolean	false		Pilot
+pilot.ai.allowedEvidenceCategories	String			Pilot
+pilot.ai.telemetry.enabled	boolean	false		Pilot
+pilot.ai.timeoutSeconds	int	300		Pilot
+pilot.ai.maxRequestBytes	int	1048576		Pilot
+pilot.ai.maxInputTokens	int	16000		Pilot
+pilot.ai.maxOutputTokens	int	8000		Pilot
+pilot.ai.maxCostUsd	String	0		Pilot
+pilot.ai.retryMaxAttempts	int	2		Pilot
+pilot.ai.maxConcurrency	int	2		Pilot
+pilot.ai.circuitBreaker.failureThreshold	int	3		Pilot
+pilot.ai.circuitBreaker.cooldownSeconds	int	60		Pilot
+pilot.ai.redaction.selectors	String	input[type=password],[autocomplete=current-password],[autocomplete=new-password]		Pilot
+pilot.ai.redaction.attributes	String	authorization,cookie,set-cookie,password,passwd,secret,token,api-key,apikey,access-key		Pilot
+pilot.ai.redaction.patterns	String			Pilot
+pilot.ai.openai.endpoint	String	https://api.openai.com/v1/responses		Pilot
+pilot.ai.openai.model	String			Pilot
+pilot.ai.openai.apiKeyEnvironmentVariable	String	OPENAI_API_KEY		Pilot
+pilot.ai.openai.processingLocation	String	remote		Pilot
+pilot.ai.anthropic.endpoint	String	https://api.anthropic.com/v1/messages		Pilot
+pilot.ai.anthropic.model	String			Pilot
+pilot.ai.anthropic.apiKeyEnvironmentVariable	String	ANTHROPIC_API_KEY		Pilot
+pilot.ai.anthropic.processingLocation	String	remote		Pilot
+pilot.ai.anthropic.version	String	2023-06-01		Pilot
+pilot.ai.gemini.endpoint	String	https://generativelanguage.googleapis.com/v1beta/models		Pilot
+pilot.ai.gemini.model	String	gemini-3.5-flash		Pilot
+pilot.ai.gemini.apiKeyEnvironmentVariable	String	GEMINI_API_KEY		Pilot
+pilot.ai.gemini.processingLocation	String	remote		Pilot
+pilot.ai.github.endpoint	String	https://models.github.ai/inference/chat/completions		Pilot
+pilot.ai.github.model	String			Pilot
+pilot.ai.github.apiKeyEnvironmentVariable	String	GITHUB_TOKEN		Pilot
+pilot.ai.github.processingLocation	String	remote		Pilot
+pilot.ai.ollama.endpoint	String	http://127.0.0.1:11434/api/chat		Pilot
+pilot.ai.ollama.model	String			Pilot
+pilot.ai.ollama.processingLocation	String	local		Pilot
+pilot.ai.ollama.apiKeyEnvironmentVariable	String			Pilot
+pilot.ai.ollama.apiKeyHeader	String	Authorization		Pilot
+pilot.ai.ollama.apiKeyPrefix	String	Bearer 		Pilot
+pilot.ai.lmstudio.endpoint	String	http://127.0.0.1:1234/v1/responses		Pilot
+pilot.ai.lmstudio.model	String			Pilot
+pilot.ai.lmstudio.apiKeyEnvironmentVariable	String			Pilot
+SHAFT.CrossBrowserMode	String	off	Cross Browser Mode allows SHAFT to run your test class against Chrome, Firefox, and Safari! You need to have 'Docker Desktop' installed on your machine, and configured to use Linux images. Off → Your tests will run normally and respect your configuration. Sequential → Your tests will run on Chrome, Firefox, and Safari in sequence. Parallelized → Your tests will run on Chrome, Firefox and Safari in parallel. And for each browser they will run in sequence. Default: off. Possible values: off, sequential, parallelized.	Platform
+executionAddress	String	local	For Appium, set the below settings and move to the Mobile tab to continue. For BrowserStack, set the "Target Operating System" below, and the "Automation Name" in the Mobile tab, then configure the "browserStack.properties" file in your project directory. Default: local. Possible values: local, dockerized, testcontainers, browserstack, host:port, http://host:port/wd/hub.	Platform
+targetOperatingSystem	String	Linux	The target operating system for test execution. Default: Linux. Possible values: Linux, Windows, Mac, Android, iOS.	Platform
+com.SHAFT.proxySettings	String		Used to configure testing behind a proxy. e.g. corporate proxy. Possible values: host:port.	Platform
+driverProxySettings	boolean	true	To enable or disable the driver proxy. Default: true. Possible values: true, false.	Platform
+jvmProxySettings	boolean	true	To enable or disable the JVM proxy. Default: true. Possible values: true, false.	Platform
+enableBiDi	boolean	true	To enable or disable the WebDriver BiDi protocol. Default: true. Possible values: true, false.	Platform
+remotePreflightEnabled	boolean	false	Enables Selenium Grid status and GraphQL preflight checks before remote session creation.	Platform
+remoteAdaptiveSessionThrottling	boolean	false	Enables per-endpoint session throttling based on detected Selenium Grid slot capacity.	Platform
+remotePreflightFailFast	boolean	false	Fails remote session startup when Grid preflight proves the requested capabilities cannot run.	Platform
+remotePreflightTimeoutSeconds	int	5	Timeout, in seconds, for each Selenium Grid preflight endpoint call.	Platform
+playwright.browserName	String		Optional Playwright browser engine override. When empty, SHAFT uses the device descriptor browser type or falls back to targetBrowserName. Possible values: chromium, chrome, firefox, webkit, safari, edge.	Playwright
+playwright.deviceName	String		Playwright device descriptor name to apply when creating a browser context. Matches Playwright registry names when available, plus SHAFT-provided latest device aliases for pinned Playwright versions.	Playwright
+playwright.connectionMode	String	local	Launch a local browser, connect over Playwright protocol, or connect over CDP. Default: local. Possible values: local, connect, connectOverCDP.	Playwright
+playwright.endpoint	String		Remote endpoint used when connectionMode is connect or connectOverCDP. Possible values: WebSocket or CDP endpoint.	Playwright
+playwright.channel	String		Optional Chromium channel passed to Playwright launch options. Possible values: Chromium channel such as chrome or msedge.	Playwright
+playwright.slowMo	int	0	Slow motion delay for Playwright actions. Default: 0. Possible values: milliseconds.	Playwright
+playwright.launchTimeoutMilliseconds	int	30000	Timeout for launching or connecting to a browser. Default: 30000. Possible values: milliseconds.	Playwright
+playwright.defaultTimeoutMilliseconds	int	30000	Default timeout applied to Playwright page actions. Default: 30000. Possible values: milliseconds.	Playwright
+playwright.navigationTimeoutMilliseconds	int	30000	Default timeout applied to Playwright page navigation. Default: 30000. Possible values: milliseconds.	Playwright
+playwright.artifactsDirectory	String	target/playwright-artifacts	Directory for Playwright traces and artifacts. Default: target/playwright-artifacts. Possible values: relative or absolute path.	Playwright
+playwright.downloadsDirectory	String		Optional downloads directory. Empty uses Playwright defaults. Possible values: relative or absolute path.	Playwright
+playwright.acceptDownloads	boolean	true	Allow Playwright browser contexts to accept downloads. Default: true. Possible values: true, false.	Playwright
+playwright.timezoneId	String			Playwright
+playwright.locale	String			Playwright
+playwright.userAgent	String			Playwright
+playwright.javaScriptEnabled	boolean	true		Playwright
+playwright.tracing.enabled	boolean	false	Start Playwright tracing for the session. Default: false. Possible values: true, false.	Playwright
+playwright.tracing.onRetryOnly	boolean	true	Enable tracing automatically only during SHAFT retry evidence capture. Default: true. Possible values: true, false.	Playwright
+playwright.tracing.screenshots	boolean	true	Include screenshots in trace artifacts. Default: true. Possible values: true, false.	Playwright
+playwright.tracing.snapshots	boolean	true	Include DOM snapshots in trace artifacts. Default: true. Possible values: true, false.	Playwright
+playwright.tracing.sources	boolean	true	Include source files in trace artifacts. Default: true. Possible values: true, false.	Playwright
+captureElementName	boolean	true	Capture element name in reports for better readability. Default: true. Possible values: true, false.	Reporting
+captureWebDriverLogs	boolean	false	Capture WebDriver logs for debugging purposes. Default: false. Possible values: true, false.	Reporting
+alwaysLogDiscreetly	boolean	false	Always log discreetly without detailed output. Default: false. Possible values: true, false.	Reporting
+debugMode	boolean	false	Enable debug mode for verbose logging. Default: false. Possible values: true, false.	Reporting
+openLighthouseReportWhileExecution	boolean	false	Open Lighthouse performance report during execution. Default: false. Possible values: true, false.	Reporting
+cleanSummaryReportsDirectoryBeforeExecution	boolean	true	Clean summary reports directory before execution. Default: true. Possible values: true, false.	Reporting
+openExecutionSummaryReportAfterExecution	boolean	false	Open execution summary report after test execution. Default: false. Possible values: true, false.	Reporting
+consoleVerbosity	String	standard	Console output verbosity tier for engine and step logs. Default: standard. Possible values: minimal, standard, verbose.	Reporting
+appendGithubStepSummary	boolean	false	Append generated Markdown execution summary to $GITHUB_STEP_SUMMARY when available. Default: false. Possible values: true, false.	Reporting
+disableLogging	boolean	false	Disable all logging output. Default: false. Possible values: true, false.	Reporting
+attachFullLog	boolean	false	Attach a streamed, deduplicated snapshot of the full engine log to the Allure report after test execution without deleting the live log file. Default: false. Possible values: true, false.	Reporting
+attachFailureEvidence	boolean	true	Attach one redacted "Failure evidence" JSON (at most 256 KB) when an element action fails: locator, match counts per frame, nearest candidates, URL, title, and screenshot reference. Default: true. Possible values: true, false.	Reporting
+whenToAttachSourceCode	String	Never	Attach the user call site to individual Allure action and validation steps. Default: Never. Possible values: Always, ValidationPointsOnly, FailuresOnly, Never. ValidationPointsOnly includes assertions/verifications and failed or broken actions. Never disables the attachment, including on failure. This opt-in control is independent of evidenceLevel and trace code context. Source files must be available on the test runner; known secrets are redacted, but arbitrary hardcoded secrets in surrounding source cannot always be detected.	Reporting
+evidenceLevel	String	FAILURE_ONLY	Select the evidence profile. Profile values except CUSTOM override granular screenshot, page- source, GIF, video, WebDriver-log, full-log, diagnostics, and trace controls. Default: FAILURE_ONLY. Possible values: FAILURE_ONLY, BALANCED, FAST, FULL, CUSTOM.	Reporting
+locatorHealthReportEnabled	boolean	false	Generate end-of-run HTML/JSON locator health reports and attach them to Allure. Default: false. Possible values: true, false.	Reporting
+slowLocatorThresholdMillis	int	750	Mark locator lookups at or above this duration as slow warnings. Default: 750. Possible values: Integer milliseconds.	Reporting
+failOnLocatorHealthWarnings	boolean	false	Fail the run when locator health warnings are present. Default: false. Possible values: true, false.	Reporting
+shaft.locatorHealth.enabled	boolean	false	Generate end-of-run locator health reports. Default: false. Possible values: true, false.	Reporting
+shaft.locatorHealth.warnBelowScore	int	70	Mark locators below this health score as risky in the dashboard. Default: 70. Possible values: 0 to 100.	Reporting
+shaft.locatorHealth.attachDashboard	boolean	true	Attach the HTML locator health dashboard to Allure. Default: true. Possible values: true, false.	Reporting
+shaft.locatorHealth.failBelowScore	int	-1	Fail the run when any locator score is below this threshold; -1 disables score-based failure. Default: -1. Possible values: -1 or 0 to 100.	Reporting
+shaft.diagnostics.enabled	boolean	true	Attach shaft-diagnostics.zip with sanitized diagnostics.json for failed and broken tests. Default: true. Possible values: true, false.	Reporting
+shaft.diagnostics.maxArtifactMb	int	50	Maximum size for a single diagnostics ZIP entry. Default: 50. Possible values: Integer megabytes.	Reporting
+shaft.trace.enabled	boolean	true	Attach the SHAFT failure trace viewer archive to Allure. Default: true. Possible values: true, false.	Reporting
+shaft.trace.mode	String	auto	Control trace generation: auto is retry-aware (resolves to retry when retryMaximumNumberOfAttempts &gt; 0, otherwise failure). Default: auto. Possible values: auto, failure, retry, always.	Reporting
+shaft.trace.retainFailedAttempts	boolean	true	Retain failed-attempt trace archives under attempt-indexed names when retries are enabled. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeCodeContext	boolean	true	Include the best matching project source-code frame and snippet. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeFullPageSnapshots	boolean	true	Include web page snapshots when available. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeDomSnapshots	boolean	true	Include DOM snapshots in the SHAFT failure trace bundle when available. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeScreenshots	boolean	true	Include screenshots in the SHAFT failure trace bundle when available. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeNativePageSource	boolean	true	Include native mobile page source when available. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeNetwork	boolean	true	Reserve network evidence in the trace metadata. Default: true. Possible values: true, false.	Reporting
+shaft.trace.includeConsole	boolean	true	Reserve console evidence in the trace metadata. Default: true. Possible values: true, false.	Reporting
+shaft.trace.maxArtifactMb	int	50	Maximum size for a single trace bundle entry. Default: 50. Possible values: Integer megabytes.	Reporting
+shaft.trace.maxSessionMb	int	512	Maximum total size of the trace bundle for one test session. Default: 512. Possible values: Integer megabytes.	Reporting
+shaft.flakeProfiler.enabled	boolean	false	Attach opt-in flake and auto-wait timing profiles to Allure. Default: false. Possible values: true, false.	Reporting
+shaft.flakeProfiler.attachPerTest	boolean	true	Attach each test's JSON/HTML profile when profiler signals exist. Default: true. Possible values: true, false.	Reporting
+shaft.flakeProfiler.failOnSevereFlakeRisk	boolean	false	Fail the run when severe flake-risk actions are found. Default: false. Possible values: true, false.	Reporting
+shaft.flakeProfiler.slowActionThresholdMs	int	2000	Duration threshold used to flag slow and severe-risk actions. Default: 2000. Possible values: Integer milliseconds.	Reporting
+setParallel	String	NONE	TestNG parallel execution mode (maps to the generated suite's parallel attribute). Default: NONE. Possible values: METHODS, CLASSES, TESTS, INSTANCES.	TestNG
+setParallelMode	String	STATIC	Selects how setThreadCount is applied: STATIC uses it as-is, DYNAMIC multiplies it by the available processor cores. Default: STATIC. Possible values: STATIC, DYNAMIC.	TestNG
+setThreadCount	double	1.0d	ThreadCount is used as-is in case of STATIC mode. Total ThreadCount is automatically calculated for DYNAMIC mode; (Total ThreadCount = Number of available processor cores * setThreadCount). Default: 1.0d.	TestNG
+setVerbose	Integer	0	TestNG verbose logging level for the generated suite (0 = silent). Default: 0.	TestNG
+setPreserveOrder	boolean	false	Preserve declaration order of test methods/classes instead of TestNG's default ordering. Default: false. Possible values: true, false.	TestNG
+setGroupByInstances	boolean	false	Group parallel test methods by instance instead of running them independently. Default: false. Possible values: true, false.	TestNG
+setDataProviderThreadCount	int	1	Number of threads TestNG uses to run @DataProvider-fed test invocations in parallel. Default: 1.	TestNG
+testSuiteTimeout	long	1440	Test Suite Timeout in Minutes Default is 1440 minutes == 24 hours	TestNG
+waitForLazyLoading	Boolean	true	Especially useful for modern/responsive web apps using React, Vue, Angular, ...etc. Default: true. Possible values: true, false.	Timeouts
+browserNavigationTimeout	int	30	Timeout in seconds for browser navigation. Default: 30. Unit: seconds.	Timeouts
+pageLoadTimeout	int	30	Timeout in seconds for page load. Default: 30. Unit: seconds.	Timeouts
+scriptExecutionTimeout	int	30	Timeout in seconds for script execution. Default: 30. Unit: seconds.	Timeouts
+waitForLazyLoadingTimeout	int	30	Timeout in seconds for SHAFT's browser lazy-loading synchronization.	Timeouts
+lazyLoadingNetworkIdleInitialObservationMillis	int	200	Initial network observation window in milliseconds when no requests were seen.	Timeouts
+lazyLoadingNetworkIdleQuietWindowMillis	int	500	Required network quiet window in milliseconds after observed activity.	Timeouts
+lazyLoadingPollingIntervalMillis	int	200	Polling interval in milliseconds for the browser-readiness fluentWait loop.	Timeouts
+lazyLoadingDomStabilityQuietWindowMillis	int	0	Required DOM-mutation quiet window in milliseconds before the browser-readiness wait treats the DOM as stable. 0 (default) disables DOM-stability folding entirely, preserving today's behavior bit-for-bit: the readiness wait then never reads the DOM-mutation marker as part of its pass condition.	Timeouts
+lazyLoadingDomStabilityOnNavigationQuietWindowMillis	int	300	Required DOM-mutation quiet window in milliseconds applied after navigation (waitForLazyLoadingAfterNavigation / public BrowserActions.waitForLazyLoading). Independent of #lazyLoadingDomStabilityQuietWindowMillis(), which stays 0 so cheap per-action waits do not fold DOM stability by default.	Timeouts
+lazyLoadingScrollSweepMaxSteps	int	20	Maximum number of progressive-scroll steps that BrowserActions.scrollToLoadAll() will perform while sweeping a page for scroll-triggered lazy content, bounding its worst-case cost regardless of how far the page keeps growing.	Timeouts
+defaultElementIdentificationTimeout	double	10	Default timeout in seconds for element identification. Default: 10. Unit: seconds.	Timeouts
+waitForUiStateTimeout	int	600	Timeout in seconds for default UI state waits.	Timeouts
+apiSocketTimeout	int	30	Timeout in seconds for API socket reads. Read per request, per thread; 0 means no timeout, maximum 2147483. Invalid values fail with a Fix: line. Default: 30. Unit: seconds.	Timeouts
+apiConnectionTimeout	int	30	Timeout in seconds to establish API connections. Read per request, per thread; 0 means no timeout, maximum 2147483. Invalid values fail with a Fix: line. Default: 30. Unit: seconds.	Timeouts
+apiConnectionManagerTimeout	int	30	Timeout in seconds to acquire a pooled API connection. Read per request, per thread; 0 means no timeout, maximum 2147483. Invalid values fail with a Fix: line. Default: 30. Unit: seconds.	Timeouts
+shellSessionTimeout	long	30	Timeout in seconds for shell session. Default: 30. Unit: seconds.	Timeouts
+sshServerAliveInterval	int	60	JSch ServerAliveInterval in seconds for remote SSH sessions. Values <= 0 disable keep-alive packets.	Timeouts
+dockerCommandTimeout	int	30		Timeouts
+databaseLoginTimeout	int	30	Timeout in seconds for database login. Default: 30. Unit: seconds.	Timeouts
+databaseNetworkTimeout	int	30	Timeout in seconds for database network operations. Default: 30. Unit: seconds.	Timeouts
+databaseQueryTimeout	int	30	Timeout in seconds for database queries. Default: 30. Unit: seconds.	Timeouts
+waitForRemoteServerToBeUp	Boolean	false	Wait for remote server to be up before execution. Default: false. Possible values: true, false.	Timeouts
+timeoutForRemoteServerToBeUp	int	1	Timeout in seconds for remote server to be up. Default: 1. Unit: seconds.	Timeouts
+remoteServerInstanceCreationTimeout	int	5	Timeout in minutes for the overall remote WebDriver session-creation retry budget: the total time DriverFactoryHelper keeps retrying failed connection attempts before giving up. Does not bound a single HTTP connect/read attempt against the grid -- see #remoteServerConnectionAttemptTimeout() for that. Prior to introducing that property, this single value simultaneously bounded the per-attempt HTTP client timeout, the outer retry budget, and the progress bar, so one hung attempt could silently consume the entire budget without the retry loop ever getting a chance to retry (issue #3811). A cloud iOS session start is often longer than 90 seconds and can approach this cap. The default stays 5 minutes, the 300 second instantiate cap in DriverFactoryHelper. When SHAFT's own timeout fires, the failure message includes BS-TIMEOUT. An external SIGKILL cannot be classified after the process is dead.	Timeouts
+remoteServerConnectionAttemptTimeout	int	120	Timeout in seconds for a single HTTP connect/read attempt made by the underlying HTTP client while creating a remote WebDriver session. Decoupled from #remoteServerInstanceCreationTimeout(), which bounds only the overall retry budget (in minutes) across all attempts: this property bounds one connection attempt, so an unreachable or saturated grid fails an attempt fast and the retry loop actually gets to retry within the overall budget, instead of one attempt burning the whole window (issue #3811). The default stays deliberately generous because a healthy-but-busy grid holds the new-session POST open while the request waits in its session queue; a timed-out attempt that gets retried enqueues a duplicate request. Lower this (e.g. to 10-30) only where fail-fast matters more than queue tolerance, such as CI with adaptive throttling.	Timeouts
+tinkey.keysetFilename	String		Path to the Google Tink keyset file used to encrypt/decrypt sensitive test data.	Tinkey
+tinkey.kms.serverType	String		Key Management Service provider backing the Tink keyset (e.g. gcp-kms, aws-kms).	Tinkey
+tinkey.kms.credentialPath	String		Path to the KMS provider credential file used to access the remote master key.	Tinkey
+tinkey.kms.masterKeyUri	String		URI of the remote KMS master key used to encrypt/decrypt the local Tink keyset.	Tinkey
+visualMatchingThreshold	double	0.90	Visual matching threshold for AI powered element identification. Default: 0.90. Possible values: any decimal value between 0.00 and 1.00.	Visuals
+screenshotParams_scalingFactor	double	1.0	Scaling factor for screenshots. Default: 1.0. Possible values: example: 1.0, 0.5, 2.0.	Visuals
+screenshotParams_whenToTakeAScreenshot	String	ValidationPointsOnly	Granular screenshot policy. Profile levels except CUSTOM override this after property loading. Default: ValidationPointsOnly. Possible values: Always, ValidationPointsOnly, FailuresOnly, Never.	Visuals
+screenshotParams_screenshotType	String	fullPage	Type of screenshot to capture. Default: fullPage. Possible values: fullPage, regular, element.	Visuals
+screenshotParams_highlightElements	boolean	true	Highlight elements in screenshots. Default: true. Possible values: true, false.	Visuals
+screenshotParams_highlightMethod	String	AI	Method for highlighting elements in screenshots. Default: AI. Possible values: AI, NATIVE.	Visuals
+screenshotParams_skippedElementsFromScreenshot	String		Elements to skip/hide when taking screenshots. Possible values: CSS selectors separated by commas.	Visuals
+screenshotParams_watermark	boolean	true	Add watermark to screenshots. Default: true. Possible values: true, false.	Visuals
+screenshotParams_watermarkOpacity	float	0.2	Opacity level for screenshot watermark. Default: 0.2. Possible values: 0.0 to 1.0.	Visuals
+createAnimatedGif	boolean	false	Granular GIF policy. Profile levels except CUSTOM override this after property loading; retry attempts can enable GIFs automatically. Default: false. Possible values: true, false.	Visuals
+animatedGif_frameDelay	int	500	Delay between frames in animated GIF. Default: 500. Possible values: milliseconds.	Visuals
+videoParams_recordVideo	boolean	false	Granular video policy. Profile levels except CUSTOM override this after property loading. Native Appium recording is local only: on BrowserStack, LambdaTest and Sauce Labs the provider session video is used instead. Default: false. Possible values: true, false.	Visuals
+videoParams_scope	String	DriverSession	Scope for video recording. Default: DriverSession. Possible values: DriverSession, TestMethod.	Visuals
+whenToTakePageSourceSnapshot	String	Never	Granular page-source policy. Profile levels except CUSTOM override this after property loading. Default: Never. Possible values: Never, Always, FailuresOnly.	Visuals
+shaft.updateSnapshots	boolean	false	When true, regenerates visual and ARIA-snapshot baselines instead of comparing new captures against the existing ones. Default: false. Possible values: true, false.	Visuals
+targetBrowserName	String	chrome	The target web browser for test execution. Default: chrome. Possible values: chrome, firefox, safari, edge.	Web
+forceBrowserDownload	boolean	false	This only works for Chrome and Firefox. Allows Selenium Manager to download a Chrome for Testing browser build compatible with the current Selenium/browser resolution flow. Default: false. Possible values: true, false.	Web
+headlessExecution	boolean	false	This only works for Chrome, Firefox and Edge. Default: false. Possible values: true, false.	Web
+incognitoMode	boolean	false	Enable browser incognito/private mode. Default: false. Possible values: true, false.	Web
+isMobileEmulation	boolean	false	This only works for Chrome and Edge. Default: false. Possible values: true, false.	Web
+mobileEmulation.isCustomDevice	boolean	false	This only works for Chrome and Edge. Default: false. Possible values: true, false.	Web
+mobileEmulation.deviceName	String		This only works for Chrome and Edge. Possible values: blackberryZ30, BlackberryPlayBook, galaxyNote3, galaxyNoteII, galaxySIII, galaxyS5, galaxyS8, samsungGalaxyS8+, galaxyS9+, galaxyTabS4, galaxyFold, samsungGalaxyS20Ultra, samsungGalaxyA51/71, kindleFireHDX, lgOptimusL70, microsoftLumia550, microsoftLumia950, motoG4, nexus10, nexus4, nexus5, nexus5X, nexus6, nexus6P, nexus7, nokiaLumia520, nokiaN9, nestHub, nestHubMax, pixel2, pixel2XL, pixel3, pixel3XL, pixel4, pixel5, jioPhone2, iPhone4, iPhone5/SE, iPhone6/7/8, iPhone6/7/8Plus, iPhoneSE, iPhoneX, iPhoneXR, iPhone12Pro, iPad, iPadPro, iPadAir, iPadMini, surfacePro7, surfaceDuo.	Web
+mobileEmulation.width	int		This only works for Chrome and Edge. Possible values: example: 360.	Web
+mobileEmulation.height	int		This only works for Chrome and Edge. Possible values: example: 600.	Web
+mobileEmulation.pixelRatio	double	1.0	This only works for Chrome and Edge. Default: 1.0. Possible values: example: 2.0.	Web
+mobileEmulation.userAgent	String		This only works for Chrome and Edge. Possible values: example: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:35.0) Gecko/20100101 Firefox/35.0.	Web
+baseURL	String		Base URL for the application under test. Possible values: example: https://github.com/ShaftHQ/SHAFT_ENGINE.	Web
+browserWindowWidth	int	1920	Won't work if autoMaximizeBrowserWindow is enabled. Default: 1920.	Web
+browserWindowHeight	int	1080	Won't work if autoMaximizeBrowserWindow is enabled. Default: 1080.	Web
+pageLoadStrategy	String	eager	Controls when Selenium considers the page loaded. Default eager waits until DOMContentLoaded. Default: eager. Possible values: none, eager, normal.	Web
+readinessState	String	interactive	Controls the document readiness state to wait for on BiDi navigation. Default interactive. Default: interactive. Possible values: interactive, none, complete.	Web
+storageStatePath	String		Path to a storage-state JSON file (the schema produced by BrowserActions.saveStorageState) that a freshly-initialized driver should automatically load, restoring cookies and, when possible, localStorage/sessionStorage. At driver-init time there is no page loaded yet, so cookies cannot simply be added for an arbitrary domain. SHAFT reads the origin recorded inside the storage-state file (falling back to #baseURL() when the file has none) and navigates the fresh driver there first, mirroring how loadStorageState recommends navigating before loading. Origin-scoped localStorage/sessionStorage is therefore restored correctly only when an origin could be resolved; if neither is available, only cookies that the driver accepts without a page navigation are restored. A failure to load (missing file, unreachable origin, etc.) is logged as a warning and does not fail driver initialization. Default is blank, meaning the feature is disabled.	Web
+failOnBrowserConsoleErrors	boolean	false	Fail a passing test when the browser console captured error-level messages that do not match browserConsoleErrorAllowlist. The messages are attached to the report. Default: false. Possible values: true, false.	Web
+browserConsoleErrorAllowlist	String		Java regular expression for console errors that never fail a test; combine several patterns with |, for example favicon\.ico|ResizeObserver loop. Default: empty (nothing is allowlisted).	Web

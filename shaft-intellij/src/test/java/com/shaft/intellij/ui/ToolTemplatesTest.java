@@ -398,7 +398,9 @@ class ToolTemplatesTest {
                 cwd.getParent().resolve(MANIFEST_RELATIVE_PATH),
                 cwd.resolveSibling("shaft-mcp").resolve("src/test/resources/fixtures/mcp-tool-manifest.json"),
                 Path.of(System.getProperty("user.dir"), "shaft-mcp", "src", "test", "resources", "fixtures",
-                        "mcp-tool-manifest.json"));
+                        "mcp-tool-manifest.json"),
+                cwd.resolve("src/main/resources/META-INF/shaft-mcp/tool-index.json"),
+                cwd.resolve("shaft-intellij/src/main/resources/META-INF/shaft-mcp/tool-index.json"));
         for (Path candidate : candidates) {
             if (Files.exists(candidate)) {
                 return candidate;
